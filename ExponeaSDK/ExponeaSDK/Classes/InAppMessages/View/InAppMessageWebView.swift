@@ -93,6 +93,9 @@ final class InAppMessageWebView: UIView, InAppMessageView {
                 return
             }
             removeFromSuperview()
+            // The presenter keeps this view after dismissal, so the page (and any video in it) would keep playing.
+            webView.navigationDelegate = nil
+            webView.loadHTMLString("", baseURL: nil)
         }
     }
 
